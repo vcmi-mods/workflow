@@ -1,0 +1,13 @@
+name: Localization refresh tests
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  unit-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: sudo apt-get update && sudo apt-get install -y python3-jstyleson
+      - run: python3 -m unittest discover -s vcmi-mods/.github -p test_localization_refresh.py

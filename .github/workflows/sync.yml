@@ -9,7 +9,8 @@ concurrency:
   group: workflow-sync
   cancel-in-progress: false
 env:
-  DRY_RUN: false
+  # Rollout hold: review the dry run and pilot branches before enabling writes.
+  DRY_RUN: true
   REPOSITORIES: |
     vcmi-mods/vcmi-extras@vcmi-1.7
     vcmi-mods/horn-of-the-abyss@vcmi-1.7
@@ -111,7 +112,7 @@ env:
     vcmi-mods/lithuanian-translation@vcmi-1.8
     vcmi-mods/faroese-translation@vcmi-1.8
     vcmi-mods/tchinese-translation@vcmi-1.8
-    vcmi-mods/wake-of-gods@vcmi-1.8
+    # WoG 1.8 has custom scoped runtime projections and CI profiles. Do not overwrite them.
     vcmi-mods/neutral-heroes@vcmi-1.8
     vcmi-mods/creatures-hidden-potential@vcmi-1.8
     vcmi-mods/custom-templates@vcmi-1.8
